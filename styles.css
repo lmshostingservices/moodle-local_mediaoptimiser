@@ -1,0 +1,314 @@
+/* Media Optimiser — all rules scoped to .local-mo so themes are unaffected. Works on Bootstrap 4 (Moodle 4.4/4.5)
+   and Bootstrap 5 (Moodle 5.x) because it relies on no version-specific utility classes. */
+
+.local-mo,
+.local-mo-presets,
+.local-mo-locations {
+    --mo-ink: #0f172a;
+    --mo-muted: #64748b;
+    --mo-line: #e2e8f0;
+    --mo-card: #fff;
+    --mo-high: #d00180;
+    --mo-medium: #fe8500;
+    --mo-low: #0176ee;
+    --mo-ok: #22c65e;
+    --mo-purple: #7f10f9;
+}
+
+.local-mo-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.local-mo-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .9rem;
+}
+
+.local-mo-pulse {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--mo-medium);
+    box-shadow: 0 0 0 4px rgba(254, 133, 0, .2);
+}
+
+.local-mo-runform {
+    margin: 0;
+}
+
+.local-mo-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.local-mo-card {
+    background: var(--mo-card);
+    border: 1px solid var(--mo-line);
+    border-top: 4px solid var(--mo-low);
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+}
+
+.local-mo-tone-primary {
+    border-top-color: var(--mo-purple);
+}
+
+.local-mo-tone-warning {
+    border-top-color: var(--mo-medium);
+}
+
+.local-mo-tone-danger {
+    border-top-color: var(--mo-high);
+}
+
+.local-mo-tone-success {
+    border-top-color: var(--mo-ok);
+}
+
+.local-mo-card-label {
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--mo-muted);
+}
+
+.local-mo-card-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 6px 0 2px;
+    color: var(--mo-ink);
+}
+
+.local-mo-card-pct {
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--mo-medium);
+}
+
+.local-mo-card-sub {
+    font-size: .8rem;
+    color: var(--mo-muted);
+}
+
+.local-mo-h {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+.local-mo-h-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.local-mo-bars {
+    background: var(--mo-card);
+    border: 1px solid var(--mo-line);
+    border-radius: 12px;
+    padding: 8px 18px;
+    margin-bottom: 28px;
+}
+
+.local-mo-bar-row {
+    display: grid;
+    grid-template-columns: 170px minmax(120px, 1fr) 90px 150px 190px;
+    gap: 14px;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--mo-line);
+    font-size: .9rem;
+}
+
+.local-mo-bar-row:last-child {
+    border-bottom: 0;
+}
+
+.local-mo-bar-label {
+    font-weight: 600;
+}
+
+.local-mo-bar-track {
+    height: 12px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    overflow: hidden;
+}
+
+.local-mo-bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    background: var(--mo-low);
+}
+
+.local-mo-cat-video {
+    background: var(--mo-high);
+}
+
+.local-mo-cat-image {
+    background: var(--mo-purple);
+}
+
+.local-mo-cat-audio {
+    background: var(--mo-medium);
+}
+
+.local-mo-cat-backup {
+    background: #475569;
+}
+
+.local-mo-cat-pdf {
+    background: #c6007f;
+}
+
+.local-mo-cat-office {
+    background: var(--mo-low);
+}
+
+.local-mo-cat-zip {
+    background: #0e88ff;
+}
+
+.local-mo-cat-other {
+    background: #94a3b8;
+}
+
+.local-mo-bar-num {
+    text-align: end;
+    font-weight: 700;
+}
+
+.local-mo-bar-meta,
+.local-mo-bar-save {
+    color: var(--mo-muted);
+    font-size: .82rem;
+}
+
+.local-mo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 24px;
+}
+
+.local-mo-table td,
+.local-mo-table th {
+    vertical-align: middle;
+}
+
+.local-mo-num,
+.local-mo .local-mo-num {
+    text-align: end;
+    white-space: nowrap;
+}
+
+.local-mo-filename {
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.local-mo-filename .icon {
+    margin-inline-end: 6px;
+}
+
+.local-mo-rec {
+    font-size: .8rem;
+    color: var(--mo-muted);
+    margin-top: 2px;
+}
+
+.local-mo-score {
+    display: inline-block;
+    min-width: 2.4em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 700;
+    text-align: center;
+    color: #fff;
+}
+
+.local-mo-score-danger {
+    background: var(--mo-high, #d00180);
+}
+
+.local-mo-score-warning {
+    background: var(--mo-medium, #fe8500);
+}
+
+.local-mo-score-info {
+    background: var(--mo-low, #0176ee);
+}
+
+.local-mo-score-success {
+    background: var(--mo-ok, #22c65e);
+}
+
+.local-mo-recs {
+    margin: 0;
+    padding-inline-start: 1.1em;
+    font-size: .82rem;
+}
+
+.local-mo-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 4px 0 18px;
+}
+
+.local-mo-pill {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    font-size: .875rem;
+    font-weight: 600;
+    color: #334155;
+    text-decoration: none;
+}
+
+.local-mo-pill:hover,
+.local-mo-pill:focus {
+    background: #f1f5f9;
+    color: #0f172a;
+    text-decoration: none;
+}
+
+.local-mo-pill.active,
+.local-mo-pill.active:hover {
+    background: #7f10f9;
+    border-color: #7f10f9;
+    color: #fff;
+}
+
+.local-mo-locations .local-mo-hash {
+    font-family: monospace;
+    font-size: .8rem;
+    color: var(--mo-muted);
+}
+
+@media (max-width: 900px) {
+    .local-mo-bar-row {
+        grid-template-columns: 1fr 90px;
+    }
+
+    .local-mo-bar-track,
+    .local-mo-bar-meta,
+    .local-mo-bar-save {
+        grid-column: 1 / -1;
+    }
+
+    .local-mo-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -15,24 +15,29 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Capability definitions for Media Optimiser plugin.
+ * Capability definitions for local_mediaoptimiser.
  *
  * @package    local_mediaoptimiser
- * @copyright  2026 AI Grader
+ * @copyright  2026 LMS Labs
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
 $capabilities = [
+    // View the dashboard, file browser, reports and file locations. Filenames and locations of every file on the site are
+    // exposed, so this carries RISK_PERSONAL.
     'local/mediaoptimiser:viewdashboard' => [
+        'riskbitmask'  => RISK_PERSONAL,
         'captype'      => 'read',
         'contextlevel' => CONTEXT_SYSTEM,
         'archetypes'   => [
             'manager' => CAP_ALLOW,
         ],
     ],
+    // Queue an on-demand analysis run.
     'local/mediaoptimiser:manage' => [
+        'riskbitmask'  => RISK_CONFIG,
         'captype'      => 'write',
         'contextlevel' => CONTEXT_SYSTEM,
         'archetypes'   => [

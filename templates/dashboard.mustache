@@ -1,0 +1,127 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_mediaoptimiser/dashboard
+
+    Media Optimiser dashboard.
+
+    Example context (json):
+    {
+        "canmanage": true, "actionurl": "#", "sesskey": "abc", "hasrun": true,
+        "lastrun": "Last analysed Sunday, 1 November 2026. Took 2 mins over 1 background slices.",
+        "cards": [{"label": "Storage used", "value": "12.4 GB", "sub": "48,210 unique files on disk", "tone": "primary"}],
+        "categories": [{"label": "Videos", "filecount": "120 files", "size": "8.1 GB", "saving": "3.2 GB", "share": 65, "width": 65, "key": "video"}],
+        "impact": [{"filename": "lecture.mp4", "icon": "", "url": "#", "mimetype": "video/mp4", "size": "740 MB",
+            "usage": 2, "score": 85, "severity": "danger", "saving": "407 MB", "rec": "Host it externally."}],
+        "largest": [], "impacturl": "#", "largesturl": "#"
+    }
+}}
+<div class="local-mo">
+    <div class="local-mo-toolbar">
+        <div class="local-mo-status">
+            {{#status}}<span class="local-mo-pulse" aria-hidden="true"></span><strong>{{status}}</strong>{{/status}}
+            {{^status}}{{#lastrun}}<span class="text-muted">{{lastrun}}</span>{{/lastrun}}{{/status}}
+        </div>
+        {{#canmanage}}
+        <form method="post" action="{{actionurl}}" class="local-mo-runform">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <input type="hidden" name="action" value="analyse">
+            <button type="submit" class="btn btn-primary" {{#running}}disabled{{/running}}>{{#str}}run_analysis, local_mediaoptimiser{{/str}}</button>
+        </form>
+        {{/canmanage}}
+    </div>
+
+    {{#never}}
+    <div class="alert alert-info">{{#str}}never_analysed, local_mediaoptimiser{{/str}}</div>
+    {{/never}}
+
+    {{#hasrun}}
+    <div class="local-mo-cards">
+        {{#cards}}
+        <div class="local-mo-card local-mo-tone-{{tone}}">
+            <div class="local-mo-card-label">{{label}}</div>
+            <div class="local-mo-card-value">{{value}}{{#percent}} <span class="local-mo-card-pct">{{percent}}</span>{{/percent}}</div>
+            <div class="local-mo-card-sub">{{#url}}<a href="{{url}}">{{sub}}</a>{{/url}}{{^url}}{{sub}}{{/url}}</div>
+        </div>
+        {{/cards}}
+    </div>
+
+    <h3 class="local-mo-h">{{#str}}bycategory, local_mediaoptimiser{{/str}}</h3>
+    <div class="local-mo-bars">
+        {{#categories}}
+        <div class="local-mo-bar-row">
+            <div class="local-mo-bar-label">{{#url}}<a href="{{url}}">{{label}}</a>{{/url}}{{^url}}{{label}}{{/url}}</div>
+            <div class="local-mo-bar-track"><div class="local-mo-bar-fill local-mo-cat-{{key}}" style="width: {{width}}%"></div></div>
+            <div class="local-mo-bar-num">{{size}}</div>
+            <div class="local-mo-bar-meta">{{filecount}} · {{share}}%</div>
+            <div class="local-mo-bar-save">{{#str}}potential, local_mediaoptimiser{{/str}}: <strong>{{saving}}</strong></div>
+        </div>
+        {{/categories}}
+    </div>
+
+    <div class="local-mo-grid">
+        <section>
+            <div class="local-mo-h-row">
+                <h3 class="local-mo-h">{{#str}}top_impact, local_mediaoptimiser{{/str}}</h3>
+                <a href="{{impacturl}}">{{#str}}viewall, local_mediaoptimiser{{/str}}</a>
+            </div>
+            <table class="table table-sm generaltable local-mo-table">
+                <thead><tr>
+                    <th>{{#str}}filename, local_mediaoptimiser{{/str}}</th>
+                    <th class="local-mo-num">{{#str}}filesize, local_mediaoptimiser{{/str}}</th>
+                    <th class="local-mo-num">{{#str}}impactscore, local_mediaoptimiser{{/str}}</th>
+                    <th class="local-mo-num">{{#str}}estsaving, local_mediaoptimiser{{/str}}</th>
+                </tr></thead>
+                <tbody>
+                {{#impact}}
+                <tr>
+                    <td><a class="local-mo-filename" href="{{url}}">{{{icon}}}{{filename}}</a><div class="local-mo-rec">{{rec}}</div></td>
+                    <td class="local-mo-num">{{size}}</td>
+                    <td class="local-mo-num"><span class="local-mo-score local-mo-score-{{severity}}">{{score}}</span></td>
+                    <td class="local-mo-num">{{saving}}</td>
+                </tr>
+                {{/impact}}
+                </tbody>
+            </table>
+        </section>
+        <section>
+            <div class="local-mo-h-row">
+                <h3 class="local-mo-h">{{#str}}top_largest, local_mediaoptimiser{{/str}}</h3>
+                <a href="{{largesturl}}">{{#str}}viewall, local_mediaoptimiser{{/str}}</a>
+            </div>
+            <table class="table table-sm generaltable local-mo-table">
+                <thead><tr>
+                    <th>{{#str}}filename, local_mediaoptimiser{{/str}}</th>
+                    <th class="local-mo-num">{{#str}}filesize, local_mediaoptimiser{{/str}}</th>
+                    <th class="local-mo-num">{{#str}}usagecount, local_mediaoptimiser{{/str}}</th>
+                    <th class="local-mo-num">{{#str}}estsaving, local_mediaoptimiser{{/str}}</th>
+                </tr></thead>
+                <tbody>
+                {{#largest}}
+                <tr>
+                    <td><a class="local-mo-filename" href="{{url}}">{{{icon}}}{{filename}}</a><div class="local-mo-rec text-muted">{{mimetype}}</div></td>
+                    <td class="local-mo-num">{{size}}</td>
+                    <td class="local-mo-num">{{usage}}</td>
+                    <td class="local-mo-num">{{saving}}</td>
+                </tr>
+                {{/largest}}
+                </tbody>
+            </table>
+        </section>
+    </div>
+    {{/hasrun}}
+</div>

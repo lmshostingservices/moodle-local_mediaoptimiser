@@ -15,18 +15,18 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Media Optimiser - Site-wide file analysis and optimisation for Moodle.
+ * Version information for local_mediaoptimiser.
  *
  * @package    local_mediaoptimiser
- * @copyright  2026 AI Grader
+ * @copyright  2026 LMS Labs
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_mediaoptimiser';
-$plugin->version   = 2026071500;
-$plugin->requires  = 2022112800;
+$plugin->version   = 2026110100;
+$plugin->requires  = 2024042200; // Moodle 4.4.
+$plugin->supported = [404, 503];
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->release   = '1.0.5'; // FIX-XMLDB-DEFAULT (v1.0.3): Removed empty-string DEFAULT from NOTNULL CHAR fields in install.xml (contenthash, mimetype). Fixes XMLDB debugging warnings on Moodle sites running local_adminer.
-$plugin->supported = [400, 500];
+$plugin->release   = '2.0.0';

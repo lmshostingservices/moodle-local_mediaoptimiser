@@ -14,27 +14,22 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-/**
- * Privacy Subsystem implementation for local_mediaoptimiser.
- *
- * This plugin stores analysis data keyed by file content hash only — no user
- * data is stored. The cache is keyed by hash, not by user ID or context.
- *
- * @package    local_mediaoptimiser
- * @copyright  2026 LMS-Labs
- * @license    http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
- */
-
 namespace local_mediaoptimiser\privacy;
 
 /**
- * Privacy Subsystem for local_mediaoptimiser implementing null_provider.
+ * Privacy provider for local_mediaoptimiser.
  *
- * @package local_mediaoptimiser
+ * The plugin stores statistics keyed by file content hash. It records no user ids, and every row is removed
+ * automatically on the next scan once the underlying file has been deleted, so it holds no data that can be exported
+ * or erased per user.
+ *
+ * @package    local_mediaoptimiser
+ * @copyright  2026 LMS Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class provider implements \core_privacy\local\metadata\null_provider {
     /**
-     * Returns a reason why no user data is stored.
+     * Reason no user data is stored.
      *
      * @return string
      */

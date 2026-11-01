@@ -15,10 +15,14 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Scheduled task definitions for Media Optimiser plugin.
+ * Scheduled task definitions for local_mediaoptimiser.
+ *
+ * The task wakes hourly at a randomised minute (so many sites on one server do not all start together). Each
+ * wake-up either continues an unfinished scan for a bounded time slice, starts a new scan if the configured
+ * interval has elapsed, or exits immediately after a single indexed query.
  *
  * @package    local_mediaoptimiser
- * @copyright  2026 AI Grader
+ * @copyright  2026 LMS Labs
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -28,8 +32,8 @@ $tasks = [
     [
         'classname' => '\local_mediaoptimiser\task\analyse_files',
         'blocking'  => 0,
-        'minute'    => '0',
-        'hour'      => '2',
+        'minute'    => 'R',
+        'hour'      => '*',
         'day'       => '*',
         'month'     => '*',
         'dayofweek' => '*',

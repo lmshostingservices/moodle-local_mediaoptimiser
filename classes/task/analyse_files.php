@@ -14,26 +14,41 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-/**
- * Scheduled task: analyse all site files and populate the cache table.
- *
- * @package    local_mediaoptimiser
- * @copyright  2026 AI Grader
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- */
-
 namespace local_mediaoptimiser\task;
 
-defined('MOODLE_INTERNAL') || die();
+use local_mediaoptimiser\local\analyser;
 
-require_once($CFG->dirroot . '/local/mediaoptimiser/lib.php');
-
+/**
+ * Scheduled task: continue or start a time-bounded slice of file analysis.
+ *
+ * @package    local_mediaoptimiser
+ * @copyright  2026 LMS Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class analyse_files extends \core\task\scheduled_task {
+    /**
+     * Task name.
+     *
+     * @return string
+     */
     public function get_name(): string {
         return get_string('task_analyse_files', 'local_mediaoptimiser');
     }
 
+    /**
+     * Run one slice. Exits after a single indexed query when no scan is due.
+     */
     public function execute(): void {
-        local_mediaoptimiser_run_analysis();
+        (new analyser())->run_slice(self::get_time_limit());
+    }
+
+    /**
+     * Configured slice length in seconds.
+     *
+     * @return int
+     */
+    public static function get_time_limit(): int {
+        $limit = (int) get_config('local_mediaoptimiser', 'timelimit');
+        return $limit > 0 ? $limit : 5 * MINSECS;
     }
 }
