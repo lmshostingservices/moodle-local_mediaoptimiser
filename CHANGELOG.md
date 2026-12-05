@@ -2,6 +2,11 @@
 
 All notable changes to Media Optimiser are documented here.
 
+## 2.0.1 - 2026-12-05
+
+- Moodle's code checker now passes with no errors or warnings: language strings sorted into the order Moodle expects (no text changed) and test coverage attributes placed where PHPUnit and the checker read them. No change to what admins see.
+- Nothing to do after upgrading.
+
 ## [v2.0.0] - 2026-11-01
 
 Complete performance overhaul. Every page now reads precomputed, indexed data, and the background scan is incremental,

@@ -19,6 +19,8 @@ namespace local_mediaoptimiser\local;
 use core\lock\lock_config;
 use local_mediaoptimiser\task\analyse_files_adhoc;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_mediaoptimiser\local\analyser::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_mediaoptimiser\task\analyse_files_adhoc::class)]
 /**
  * Tests for the incremental analyser.
  *
@@ -28,8 +30,6 @@ use local_mediaoptimiser\task\analyse_files_adhoc;
  * @covers     \local_mediaoptimiser\local\analyser
  * @covers     \local_mediaoptimiser\task\analyse_files_adhoc
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_mediaoptimiser\local\analyser::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_mediaoptimiser\task\analyse_files_adhoc::class)]
 final class analyser_test extends \advanced_testcase {
     /** @var \context_course */
     private \context_course $context;

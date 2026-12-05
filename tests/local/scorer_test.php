@@ -16,6 +16,7 @@
 
 namespace local_mediaoptimiser\local;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_mediaoptimiser\local\scorer::class)]
 /**
  * Tests for the scorer.
  *
@@ -24,7 +25,6 @@ namespace local_mediaoptimiser\local;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_mediaoptimiser\local\scorer
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_mediaoptimiser\local\scorer::class)]
 final class scorer_test extends \basic_testcase {
     /**
      * Category mapping.
